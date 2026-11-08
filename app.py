@@ -86,6 +86,21 @@ der Expander **⚠️ Annahmen, Grenzen und bekannte Probleme** und der Expander
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/neue-auftraege-plan-stabil-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Teil der Kunden ist bekannt und mit Savings zu einem Plan gebaut, die übrigen **treffen nacheinander ein**, noch bevor ein Fahrzeug abfährt. Die Demo vergleicht, wie man mit jedem neuen Auftrag umgeht: einfach an die billigste Stelle einfügen, danach noch die Lokalsuche laufen lassen, **Neu-Split** (den Kunden in die Kundenliste einfügen und die Liste neu in Fahrten schneiden) oder alles von Grund auf neu planen.
+
+Gemessen wird, wie lang der Plan am Ende ist und wie viele Stopps sich unterwegs ändern: ein Stopp zählt als geändert, wenn sich der Stopp davor ändert. Der Neu-Split halbiert in den Messungen die Lücke des einfachen Einfügens und ändert dabei pro neuem Auftrag meist weniger als einen Stopp, weil er nur verschiebt, wo eine Fahrt endet und die nächste beginnt.
+
+Das **Sammelfenster** sammelt k Aufträge und plant dann: dasselbe Endergebnis, weniger Zwischenänderungen, aber der Kunde erfährt später, ob er im Plan ist. Diese Wartezeit bepreist die Demo nicht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/neue-auftraege-plan-stabil-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So wird fortgeschrieben", expanded=True):
     st.markdown(
         """
@@ -273,11 +288,27 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/neue-auftraege-plan-stabil-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Ein Depot $0$, Kunden $1, \dots, n$ mit Nachfragen $q_i$, Kapazität $Q$, euklidische Entfernungen $d_{ij}$. Ein Plan ist eine Menge von Routen; seine Riesentour $\sigma$ ist die Aneinanderreihung der Routen.
-$\operatorname{Split}(\sigma)$ ist die Länge des kürzesten Wegs im Hilfsgraphen mit den Bögen $(i, j)$, falls $\sum_{k=i+1}^{j} q_{\sigma_k} \le Q$, und den Kosten der Route $\sigma_{i+1}, \dots, \sigma_j$ (Stück 1).
+**Lesehilfe.** Ein Depot $0$, Kunden $1, \dots, n$ mit Nachfragen $q_i$, Kapazität $Q$, euklidische Entfernungen $d_{ij}$. Ein Plan ist eine Menge von Routen; seine Riesentour $\sigma$ ist die Aneinanderreihung der Routen. $\operatorname{Split}(\sigma)$ ist die Länge des kürzesten Wegs im Hilfsgraphen mit den Bögen $(i, j)$, falls $\sum_{k=i+1}^{j} q_{\sigma_k} \le Q$, und den Kosten der Route $\sigma_{i+1}, \dots, \sigma_j$ (Stück 1).
 
+| Symbol | Bedeutung |
+|---|---|
+| $0$, $1, \dots, n$ | Depot und Kunden |
+| $q_i$, $Q$ | Nachfrage von Kunde $i$, Fahrzeugkapazität |
+| $d_{ij}$ | Entfernung zwischen $i$ und $j$ (euklidisch) |
+| $\sigma$ | Riesentour: die aneinandergereihten Routen des Plans |
+| $u$ | der neu eintreffende Kunde |
+| $p$ | Platz in der Riesentour, an den $u$ probeweise eingefügt wird |
+| $\pi_x$ | Vorgänger von Stopp $x$ im Plan ($0$ für das Depot) |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/neue-auftraege-plan-stabil-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        r"""
 **Einfügen in die Riesentour.** Trifft Kunde $u$ ein, wird $\sigma^{(p)} = (\sigma_1, \dots, \sigma_p, u, \sigma_{p+1}, \dots)$ für alle Plätze $p$ gebildet und das $p$ mit dem kleinsten $\operatorname{Split}(\sigma^{(p)})$ gewählt (Gleichstand: das kleinste $p$);
 der neue Plan ist die Zerlegung dieses Splits. Die Reihenfolge von $\sigma$ ohne $u$ bleibt unverändert; nur die Schnittstellen wandern.
 
