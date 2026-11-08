@@ -108,7 +108,7 @@ def test_the_fresh_and_share_tables():
 
 
 def test_the_corrections_section():
-    assert f"hier {d(st.mean(100 * (r['offline'] / r['ref'] - 1) for r in sel(50)))} und {d(st.mean(100 * (r['offline'] / r['ref'] - 1) for r in sel(100)))} %" in README
+    assert f"auf eine Nachkommastelle mit der Planungsmessung überein ({d(st.mean(100 * (r['offline'] / r['ref'] - 1) for r in sel(50)))} und {d(st.mean(100 * (r['offline'] / r['ref'] - 1) for r in sel(100)))} %)" in README
 
 
 # --- Handinstanz, Linienbeispiel und Presets ---------------------------------------------------------------------------------------------

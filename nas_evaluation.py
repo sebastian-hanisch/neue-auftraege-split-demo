@@ -248,7 +248,7 @@ def verdict_window(rows: list[dict]) -> tuple[str, str]:
     base = rows[0]
     same = all(abs(r["cost"] - base["cost"]) <= C.TOL for r in rows)
     parts = ", ".join(f"k = {r['k']}: {r['changes']} Änderungen, Wartezeit {de(r['wait'], 1)} Eintreffen" for r in rows)
-    text = (f"{parts}. " + ("Die Endlänge ist für jede Fensterbreite dieselbe, weil dieselben Aufträge in derselben Folge eingefügt werden; das Fenster spart nur Zwischenänderungen und kostet Antwortzeit. " if same else
+    text = (f"{parts}. " + ("Die Endlänge ist für jede Fensterbreite dieselbe, weil dieselben Aufträge in derselben Folge eingefügt werden; das Fenster spart nur Zwischenänderungen (nach der Zählregel dieser Demo) und kostet Antwortzeit. " if same else
                            "Die Endlängen unterscheiden sich hier. ") + NO_TIME)
     return "info", text
 

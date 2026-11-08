@@ -236,7 +236,7 @@ st.markdown("---")
 # --- Experiment 4 --------------------------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Das Sammelfenster")
-st.caption("Das Sammelfenster fügt alle k Aufträge ein und zerlegt dann neu. Es spart Zwischenänderungen, aber der Kunde erfährt erst am Fensterende, ob und wo sein Auftrag im Plan steht. **Diese Wartezeit ist hier nicht bepreist**: ohne Zeitachse bleibt die Endlänge dieselbe.")
+st.caption("Das Sammelfenster fügt alle k Aufträge ein und zerlegt dann neu. Es spart Zwischenänderungen (nach der Zählregel dieser Demo: Kunden desselben Fensters zählen nicht als geänderte Stopps), aber der Kunde erfährt erst am Fensterende, ob und wo sein Auftrag im Plan steht. **Diese Wartezeit ist hier nicht bepreist**: ohne Zeitachse bleibt die Endlänge dieselbe.")
 if live is None:
     st.info(f"Live nur bis {C.LIVE_N_MAX} Kunden; für größere Instanzen zeigt die Tabelle im Experiment „Kosten gegen Änderungen“ die Fenster k = 5 und k = 10.")
 else:
@@ -260,8 +260,8 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Eintreffen vor der Abfahrt, keine Zeitachse** | Die Antwortzeit des Sammelfensters ist nicht bepreist, der Endplan von Neu-Split und Sammelfenster ist derselbe; mit Fahrzeugen, die abfahren, und Fristen kann ein Fenster teuer werden | Stück 14 |
-| **Keine Flottengrenze** | Der Neu-Split erhöht die Routenzahl (der Split erkauft die kürzere Strecke mit mehr Fahrzeugen); eine Vorrechnung mit knapper Flotte (Auslastung 98 %) zeigte keinen Unterschied in den Annahmen | Stück 3 |
-| **Eine einfache Lokalsuche** | Mit reicheren Nachbarschaften ändert sich der Gewinn je Änderung | Trajektorien-Linie |
+| **Keine Flottengrenze** | Der Neu-Split erhöht die Routenzahl (seine kürzere Strecke geht mit mehr Routen einher, gemessen ist nur das gemeinsame Auftreten); eine Vorrechnung mit knapper Flotte (Auslastung 98 %) zeigte keinen Unterschied in den Annahmen | Stück 3 |
+| **Eine einfache Lokalsuche** | Wie sich der Gewinn je Änderung mit reicheren Nachbarschaften ändert, ist nicht gemessen | Trajektorien-Linie |
 | **Ein Lauf je Politik, wenige Instanzen** | Bei 100 Kunden nur 8 Instanzen; die Eintreffensreihenfolge ist ein Zufall je Instanz | mehr Läufe |
 | **Eigene Instanzen** | Uchoa-artige Karten bis 100 Kunden, nicht die EURO-NeurIPS-Instanzen | EURO Meets NeurIPS (Literatur) |
 """

@@ -22,7 +22,7 @@ Wie in den Stücken 1 bis 11: ein Depot, n Kunden mit ganzzahliger Nachfrage, gl
 
 ## Befunde (gemessen, keine Behauptungen)
 
-**1. Neu-Split ist die stabile Neuplanung: er halbiert die Lücke des einfachen Einfügens und ändert fast nichts.** Mittel über die festen Instanzen, 50 % von Anfang an bekannt (Eintreffen je Tag 6 / 13 / 25 / 50 bei n = 12 / 25 / 50 / 100):
+**1. Neu-Split ist die stabile Neuplanung: er halbiert die Lücke des einfachen Einfügens (bei 12 Kunden mehr als das) und ändert dabei ab 25 Kunden im Mittel 0,5 bis 0,7 Stopps je Eintreffen.** Mittel über die festen Instanzen, 50 % von Anfang an bekannt (Eintreffen je Tag 6 / 13 / 25 / 50 bei n = 12 / 25 / 50 / 100):
 
 | Endlücke zur Referenz in % (Planänderungen je Tag) | n = 12 | 25 | 50 | 100 |
 |---|---|---|---|---|
@@ -35,15 +35,15 @@ Wie in den Stücken 1 bis 11: ein Depot, n Kunden mit ganzzahliger Nachfrage, gl
 | Neuplanung von Grund auf | 2,4 (13,9) | 3,2 (73,7) | 5,1 (204,9) | 6,4 (729,2) |
 | Offline-Plan (alle Kunden bekannt) | 1,4 | 1,5 | 2,5 | 4,0 |
 
-Neu-Split gegen Einfügen, Länge gepaart billiger / gleich / teurer: n = 12: 19 / 0 / 1, n = 25: 16 / 0 / 0, n = 50: 16 / 0 / 0, n = 100: 7 / 0 / 1. Je Eintreffen ändert der Neu-Split im Mittel 0,5 / 0,7 / 0,5 Stopps (n = 25 / 50 / 100), die Lokalsuche 2,2 / 3,1 / 3,2, die Neuplanung von Grund auf 5,7 / 8,2 / 14,6. Der Neu-Split fängt **53 / 60 / 58 %** des Gewinns der Neuplanung ein, mit **9 / 9 / 3 %** von deren Änderungen. Der Grund: der Split verschiebt nur Schnittstellen, die Reihenfolge der Folge bleibt.
+Neu-Split gegen Einfügen, Länge gepaart billiger / gleich / teurer: n = 12: 19 / 0 / 1, n = 25: 16 / 0 / 0, n = 50: 16 / 0 / 0, n = 100: 7 / 0 / 1. Je Eintreffen ändert der Neu-Split im Mittel 0,5 / 0,7 / 0,5 Stopps (n = 25 / 50 / 100), die Lokalsuche 2,2 / 3,1 / 3,2, die Neuplanung von Grund auf 5,7 / 8,2 / 14,6. Der Neu-Split fängt **53 / 60 / 58 %** des Gewinns der Neuplanung ein, mit **9 / 9 / 3 %** von deren Änderungen. Der Grund für die geringe Änderungszahl: der Split verschiebt nur Schnittstellen, die Reihenfolge der Folge bleibt.
 
-**2. Die Lokalsuche holt mehr, aber zu einem Vielfachen der Änderungen.** Gewinn gegen das Einfügen je Änderung (Prozentpunkte der Lücke): Einfügen + Lokalsuche 0,82 / 0,35 / 0,25, Neu-Split 2,29 / 1,07 / 0,95, Neuplanung 0,37 / 0,16 / 0,06 (n = 25 / 50 / 100). Neu-Split + Lokalsuche liegt bei n = 100 nicht besser als Einfügen + Lokalsuche (Länge gepaart besser / gleich / schlechter: 3 / 0 / 5).
+**2. Die Lokalsuche holt mehr, aber zu einem Vielfachen der Änderungen.** Gewinn gegen das Einfügen je Änderung (Prozentpunkte der Lücke): Einfügen + Lokalsuche 0,82 / 0,35 / 0,25, Neu-Split 2,29 / 1,07 / 0,95, Neuplanung 0,37 / 0,16 / 0,06 (n = 25 / 50 / 100). Neu-Split + Lokalsuche liegt bei n = 100 (8 Instanzen) nicht besser als Einfügen + Lokalsuche (Länge gepaart besser / gleich / schlechter: 3 / 0 / 5); bei 25 und 50 Kunden ist er besser (5,1 gegen 6,9 % und 5,4 gegen 10,6 %), mit mehr Änderungen.
 
-**3. Das Sammelfenster ändert den Endplan nicht, nur den Weg dorthin.** In 172 von 172 Zeilen ist die Endlänge für k = 5 und k = 10 gleich der des Neu-Splits nach jedem Auftrag: dieselben Einfügeschritte, nur später. Das Fenster spart Zwischenänderungen (Änderungen je Tag bei k = 1 / 5 / 10: n = 25: 6,4 / 2,9 / 1,9; n = 50: 18,1 / 7,1 / 4,1) und kostet **Antwortzeit** (im Mittel (k − 1) / 2 Eintreffen bis zur Zusage bei vollen Fenstern). Diese Wartezeit ist in diesem Modell **nicht bepreist**: ohne Zeitachse ist „das Sammelfenster fängt den größten Teil der Verbesserung ein“ trivial wahr (100 %) und beantwortet die Frage nicht. Die Messreihe Planstabilität im Nahverkehr (mit Fahrzeugen, die abfahren, und Lokalsuche) fand das Gegenteil: periodische Neuplanung fängt bei einem Viertel der Änderungen nur gut ein Drittel des Gewinns ein. Die Zeit gehört zu Stück 14.
+**3. Das Sammelfenster ändert den Endplan nicht, nur den Weg dorthin.** In 172 von 172 Zeilen ist die Endlänge für k = 5 und k = 10 gleich der des Neu-Splits nach jedem Auftrag: dieselben Einfügeschritte, nur später. Das Fenster spart nach der Zählregel dieser Demo Zwischenänderungen (Änderungen je Tag bei k = 1 / 5 / 10: n = 25: 6,4 / 2,9 / 1,9; n = 50: 18,1 / 7,1 / 4,1; Kunden desselben Fensters zählen dabei nicht als geänderte Stopps) und kostet **Antwortzeit** (im Mittel (k − 1) / 2 Eintreffen bis zur Zusage bei vollen Fenstern). Diese Wartezeit ist in diesem Modell **nicht bepreist**: ohne Zeitachse ist „das Sammelfenster fängt den größten Teil der Verbesserung ein“ trivial wahr (100 %) und beantwortet die Frage nicht. Die Messreihe Planstabilität im Nahverkehr (mit Fahrzeugen, die abfahren, und Lokalsuche) fand das Gegenteil: periodische Neuplanung fängt bei einem Viertel der Änderungen nur gut ein Drittel des Gewinns ein. Die Zeit gehört zu Stück 14.
 
-**4. Der Neu-Split erhöht die Routenzahl.** Mittlere Routenzahl des Endplans (n = 12 / 25 / 50 / 100): Neu-Split 3,15 / 3,38 / 3,31 / 3,62, Einfügen 3,05 / 3,00 / 3,00 / 3,00: der Split erkauft die kürzere Strecke mit mehr Fahrzeugen. Mit knapper Flotte (Vorrechnung: höchstens die Mindestroutenzahl, Auslastung 98 %, 25 und 50 Kunden, je 16 Instanzen) nehmen alle Politiken 97,6 bis 100 % der Eintreffenden an, ohne Unterschied zugunsten einer Politik (n = 25: Einfügen 99,5 %, Einfügen + Lokalsuche 97,6 %, Neu-Split 99,0 %, Neuplanung 99,5 %; n = 50: 100,0 / 99,5 / 100,0 / 98,8 %). Diese Vorrechnung (`tb13c_flotte98.py` der Planung) ist nicht Teil der Demo und wird nicht nachgerechnet.
+**4. Der Neu-Split erhöht die Routenzahl.** Mittlere Routenzahl des Endplans (n = 12 / 25 / 50 / 100): Neu-Split 3,15 / 3,38 / 3,31 / 3,62, Einfügen 3,05 / 3,00 / 3,00 / 3,00: die kürzere Strecke des Splits geht mit mehr Routen einher (gemessen ist nur das gemeinsame Auftreten, eine Ursache ist nicht gezeigt). Mit knapper Flotte (Vorrechnung: höchstens die Mindestroutenzahl, Auslastung 98 %, 25 und 50 Kunden, je 16 Instanzen) nehmen alle Politiken 97,6 bis 100 % der Eintreffenden an, ohne Unterschied zugunsten einer Politik (n = 25: Einfügen 99,5 %, Einfügen + Lokalsuche 97,6 %, Neu-Split 99,0 %, Neuplanung 99,5 %; n = 50: 100,0 / 99,5 / 100,0 / 98,8 %). Diese Vorrechnung (`tb13c_flotte98.py` der Planung) ist nicht Teil der Demo und wird nicht nachgerechnet.
 
-**5. Frische Instanzen zeigen dasselbe Bild.**
+**5. Frische Instanzen zeigen für Neu-Split gegen Einfügen dasselbe Bild (8 Instanzen mit je 3 Eintreffensreihenfolgen).**
 
 | Frische Instanzen: Endlücke in % (Änderungen je Tag) | n = 25 | n = 50 |
 |---|---|---|
@@ -55,7 +55,7 @@ Neu-Split gegen Einfügen, Länge gepaart billiger / gleich / teurer: n = 12: 19
 | Sammelfenster, alle 10 Aufträge | 12,0 (2,1) | 17,3 (4,2) |
 | Neuplanung von Grund auf | 2,5 (67,4) | 2,9 (202,9) |
 
-**6. Je mehr Aufträge eintreffen, desto mehr bringt der Neu-Split.** Endlücke in % (Änderungen je Tag) bei 25, 50 und 75 % von Anfang an bekannt:
+**6. Je mehr Aufträge eintreffen, desto mehr bringt der Neu-Split in Prozentpunkten gegen das Einfügen; als Anteil am Gewinn der Neuplanung gilt das nicht durchgängig.** Endlücke in % (Änderungen je Tag) bei 25, 50 und 75 % von Anfang an bekannt:
 
 | Von Anfang an bekannt | Größe | Einfügen | Neu-Split | Einfügen + Lokalsuche | Neuplanung |
 |---|---|---|---|---|---|
@@ -71,8 +71,8 @@ Neu-Split gegen Einfügen, Länge gepaart billiger / gleich / teurer: n = 12: 19
 ## Ehrliche Grenzen
 
 - **Eintreffen vor der Abfahrt, keine Zeitachse:** alle Aufträge treffen ein, bevor ein Fahrzeug abfährt; es gibt weder Fenster noch Fristen. Deshalb ist die **Antwortzeit** des Sammelfensters (der Kunde erfährt erst am Fensterende, ob und wo sein Auftrag im Plan steht) hier nicht bepreist, und der Endplan von Neu-Split und Sammelfenster ist derselbe. Die Zeit gehört zu Stück 14.
-- **Keine Flottengrenze:** die Zahl der Routen ist frei. Der Neu-Split erhöht sie (er erkauft die kürzere Strecke mit mehr Fahrzeugen). Eine Vorrechnung mit knapper Flotte (höchstens die Mindestroutenzahl, Auslastung 98 %, 25 und 50 Kunden) zeigte keinen Unterschied in den Annahmen zugunsten einer Politik; sie ist nicht Teil der Demo.
-- **Eine einfache Lokalsuche:** erste Verbesserung mit 2-opt, Verschieben und Tauschen (acht nächste Nachbarn je Kunde); kein 2-opt-Stern, kein CROSS, keine Strafen. Mit reicheren Nachbarschaften ändert sich der Gewinn je Änderung.
+- **Keine Flottengrenze:** die Zahl der Routen ist frei. Der Neu-Split erhöht sie; seine kürzere Strecke geht mit mehr Routen einher (gemessen ist nur das gemeinsame Auftreten). Eine Vorrechnung mit knapper Flotte (höchstens die Mindestroutenzahl, Auslastung 98 %, 25 und 50 Kunden) zeigte keinen Unterschied in den Annahmen zugunsten einer Politik; sie ist nicht Teil der Demo.
+- **Eine einfache Lokalsuche:** erste Verbesserung mit 2-opt, Verschieben und Tauschen (acht nächste Nachbarn je Kunde); kein 2-opt-Stern, kein CROSS, keine Strafen. Wie sich der Gewinn je Änderung mit reicheren Nachbarschaften ändert, ist nicht gemessen.
 - **Eigene Instanzen und eine Eintreffensreihenfolge:** Uchoa-artige Karten (zufällig oder in Gruppen, Depot in der Mitte oder in der Ecke), höchstens 100 Kunden, Kapazität über die Auslastung (90 %), drei Zielrouten. Je Instanz eine Zufallsreihenfolge (feste Instanzen), bei den frischen drei; bei 100 Kunden nur 8 Instanzen.
 - **Planänderung:** gezählt werden die schon geplanten Stopps, deren Vorgänger sich ändert; der neue Kunde und seine Rolle als Vorgänger zählen nicht. Andere Maße (Fahrer, Kunden, Routenzuordnung) können anders ausfallen; die Zahl der Routen mit geänderter Stoppmenge steht ergänzend in den Bändern.
 - **Referenz und Lücke:** die Lücke misst gegen die Referenz (bis 12 Kunden das Optimum, darüber PyVRP mit 5 Sekunden, bei den frischen Instanzen der kleinere Wert von zwei Seeds); sie ist keine Untergrenze. Der Offline-Plan (alle Kunden von Anfang an bekannt) ist das beste von 9 λ mit Rundreise.
@@ -80,7 +80,7 @@ Neu-Split gegen Einfügen, Länge gepaart billiger / gleich / teurer: n = 12: 19
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
-- **Offline-Plan:** Der Offline-Plan rechnet hier mit den Kunden in der Reihenfolge 1 bis n (das Savings-Tiebreaking hängt an der Nummerierung); die Planungsmessung nahm die Eintreffensreihenfolge. Die Mittel weichen bei n = 50 und 100 um Zehntelprozentpunkte ab (Plan: 2,5 und 4,0 %, hier 2,5 und 4,0 %).
+- **Offline-Plan:** Der Offline-Plan rechnet hier mit den Kunden in der Reihenfolge 1 bis n (das Savings-Tiebreaking hängt an der Nummerierung); die Planungsmessung nahm die Eintreffensreihenfolge. Die Mittel stimmen bei n = 50 und 100 auf eine Nachkommastelle mit der Planungsmessung überein (2,5 und 4,0 %).
 - **Flottengrenze (Z107):** Die Vorrechnung bei Auslastung 98 % zeigte keinen sichtbaren Unterschied der Annahmen zugunsten einer Politik (Differenzen von höchstens 2,4 Prozentpunkten, in wechselnder Richtung). Deshalb gibt es **vier statt fünf Experimente**; die Flottengrenze steht nur in den Grenzen.
 - **Bänder:** Die festen Zeilen mit 50 % bekannt reproduzieren die Planungsmessung bitgleich (420 Werte); neu sind die Gegenproben mit 25 und 75 % bekannt und die frischen Instanzen mit je drei Eintreffensreihenfolgen.
 - **Handinstanz:** Mit den Kunden 5 und 6 als Eintreffende liefern beide Wege auf der Handinstanz dasselbe (44,36). Die Voreinstellung der App (Seed 0: 5, 3, 2 bekannt, 1, 6, 4 treffen ein) ist eine andere Reihenfolge, und dort verliert der Neu-Split (49,45 gegen 44,36). Das Linienbeispiel zeigt den Fall, in dem er gewinnt.
@@ -97,7 +97,7 @@ Neu-Split gegen Einfügen, Länge gepaart billiger / gleich / teurer: n = 12: 19
 
 ## Tests
 
-129 Tests. Laufzeit lokal etwa zwei Minuten.
+129 Tests. Laufzeit lokal rund vier Minuten (gemessen: 254 Sekunden, bei hoher Rechnerlast).
 
 ## Dateistruktur
 
