@@ -3,7 +3,7 @@
 <!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
 **[→ Demo live ausprobieren](https://sebastianhanisch-neue-auftraege-split-demo.streamlit.app/)** -->
 
-Dreizehntes Stück der **Tourenbildung**-Linie in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (Verfahren: **Riesentour und Split**, ein Verfahren mit wachsendem Beispiel). Die Stücke 1 bis 11 haben statische Pläne gebaut; hier **treffen Aufträge nacheinander ein**, und der Plan wird fortgeschrieben: durch Einfügen in die Routen, durch Einfügen in die Riesentour ([riesentour-split-demo](https://github.com/sebastian-hanisch/riesentour-split-demo)) mit **Neu-Split**, durch die Lokalsuche oder durch Neuplanung von Grund auf. Gezählt werden die Länge des Endplans und die **Planänderungen**. Die Aufträge treffen **vor der Abfahrt** ein; die Zeitachse kommt in Stück 14.
+Dreizehntes Stück der **Tourenbildung**-Linie in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (Verfahren: **Riesentour und Split**, ein Verfahren mit wachsendem Beispiel). Die Stücke 1 bis 11 haben statische Pläne gebaut; hier **treffen Aufträge nacheinander ein**, und der Plan wird fortgeschrieben: durch Einfügen in die Routen, durch Einfügen in die Riesentour (englisch Giant Tour; [riesentour-split-demo](https://github.com/sebastian-hanisch/riesentour-split-demo)) mit **Neu-Split**, durch die Lokalsuche oder durch Neuplanung von Grund auf. Gezählt werden die Länge des Endplans und die **Planänderungen**. Die Aufträge treffen **vor der Abfahrt** ein; die Zeitachse kommt in Stück 14.
 
 ## Kernfrage
 

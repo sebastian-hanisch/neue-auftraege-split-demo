@@ -77,7 +77,7 @@ with st.container(key="kopf"):
     st.title("📦 Neue Aufträge: Neu-Split oder Einfügen")
 st.markdown(
     """
-**Wie schreibt man einen Plan fort, wenn Aufträge nacheinander eintreffen?** Die **Riesentour** (die aneinandergehängten Routen) und der **Split** (Stücke 1 bis 3) geben eine zweite Möglichkeit neben dem Einfügen in die Routen:
+**Wie schreibt man einen Plan fort, wenn Aufträge nacheinander eintreffen?** Die **Riesentour** (die aneinandergehängten Routen, englisch Giant Tour) und der **Split** (Stücke 1 bis 3) geben eine zweite Möglichkeit neben dem Einfügen in die Routen:
 den neuen Kunden in die Riesentour einfügen und **neu zerlegen**. Der Split verschiebt dabei nur Schnittstellen, die Reihenfolge der Folge bleibt. Die Demo zählt die **Planänderungen** (Stopps, deren Vorgänger sich ändert) und die Länge des Endplans.
 Alle Aufträge treffen **vor der Abfahrt** ein; es gibt keine Zeitachse (die Zeit kommt in Stück 14).
 
