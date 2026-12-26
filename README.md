@@ -1,7 +1,6 @@
 # Neue Aufträge: Neu-Split oder Einfügen – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-neue-auftraege-split-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-neue-auftraege-split-demo.streamlit.app/)**
 
 Dreizehntes Stück der **Tourenbildung**-Linie in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (Verfahren: **Riesentour und Split**, ein Verfahren mit wachsendem Beispiel). Die Stücke 1 bis 11 haben statische Pläne gebaut; hier **treffen Aufträge nacheinander ein**, und der Plan wird fortgeschrieben: durch Einfügen in die Routen, durch Einfügen in die Riesentour (englisch Giant Tour; [riesentour-split-demo](https://github.com/sebastian-hanisch/riesentour-split-demo)) mit **Neu-Split**, durch die Lokalsuche oder durch Neuplanung von Grund auf. Gezählt werden die Länge des Endplans und die **Planänderungen**. Die Aufträge treffen **vor der Abfahrt** ein; die Zeitachse kommt in Stück 14.
 
@@ -73,7 +72,7 @@ Neu-Split gegen Einfügen, Länge gepaart billiger / gleich / teurer: n = 12: 19
 - **Eintreffen vor der Abfahrt, keine Zeitachse:** alle Aufträge treffen ein, bevor ein Fahrzeug abfährt; es gibt weder Fenster noch Fristen. Deshalb ist die **Antwortzeit** des Sammelfensters (der Kunde erfährt erst am Fensterende, ob und wo sein Auftrag im Plan steht) hier nicht bepreist, und der Endplan von Neu-Split und Sammelfenster ist derselbe. Die Zeit gehört zu Stück 14.
 - **Keine Flottengrenze:** die Zahl der Routen ist frei. Der Neu-Split erhöht sie; seine kürzere Strecke geht mit mehr Routen einher (gemessen ist nur das gemeinsame Auftreten). Eine Vorrechnung mit knapper Flotte (höchstens die Mindestroutenzahl, Auslastung 98 %, 25 und 50 Kunden) zeigte keinen Unterschied in den Annahmen zugunsten einer Politik; sie ist nicht Teil der Demo.
 - **Eine einfache Lokalsuche:** erste Verbesserung mit 2-opt, Verschieben und Tauschen (acht nächste Nachbarn je Kunde); kein 2-opt-Stern, kein CROSS, keine Strafen. Wie sich der Gewinn je Änderung mit reicheren Nachbarschaften ändert, ist nicht gemessen.
-- **Eigene Instanzen und eine Eintreffensreihenfolge:** Uchoa-artige Karten (zufällig oder in Gruppen, Depot in der Mitte oder in der Ecke), höchstens 100 Kunden, Kapazität über die Auslastung (90 %), drei Zielrouten. Je Instanz eine Zufallsreihenfolge (feste Instanzen), bei den frischen drei; bei 100 Kunden nur 8 Instanzen.
+- **Eigene Instanzen und eine Eintreffensreihenfolge:** Eigene Karten (zufällig oder in Gruppen, Depot in der Mitte oder in der Ecke), höchstens 100 Kunden, Kapazität über die Auslastung (90 %), drei Zielrouten. Je Instanz eine Zufallsreihenfolge (feste Instanzen), bei den frischen drei; bei 100 Kunden nur 8 Instanzen.
 - **Planänderung:** gezählt werden die schon geplanten Stopps, deren Vorgänger sich ändert; der neue Kunde und seine Rolle als Vorgänger zählen nicht. Andere Maße (Fahrer, Kunden, Routenzuordnung) können anders ausfallen; die Zahl der Routen mit geänderter Stoppmenge steht ergänzend in den Bändern.
 - **Referenz und Lücke:** die Lücke misst gegen die Referenz (bis 12 Kunden das Optimum, darüber PyVRP mit 5 Sekunden, bei den frischen Instanzen der kleinere Wert von zwei Seeds); sie ist keine Untergrenze. Der Offline-Plan (alle Kunden von Anfang an bekannt) ist das beste von 9 λ mit Rundreise.
 - **Keine Zeiten:** die Bänder enthalten keine Rechenzeiten, kein Test misst eine.
@@ -129,7 +128,7 @@ Neu-Split gegen Einfügen, Länge gepaart billiger / gleich / teurer: n = 12: 19
 
 - **Zeitachse, Fenster, Fristen, Annahme und Ablehnung:** Stück 14 (Warten oder Fahren, Annehmen oder Ablehnen); hier treffen alle Aufträge vor der Abfahrt ein.
 - **Flottengrenze:** nur in den Grenzen und in der Vorrechnung der Planung, kein Experiment.
-- **Wartestrategien, Szenarioplanung, stochastische Ankunftsmodelle, lernende Verfahren:** Literatur (Bent und Van Hentenryck 2004, EURO Meets NeurIPS), nicht nachgebaut.
+- **Wartestrategien, Szenarioplanung, stochastische Ankunftsmodelle, lernende Verfahren:** Literatur (Bent und Van Hentenryck 2004, nach Pillac u. a. 2011; EURO Meets NeurIPS, Kool u. a. 2023), nicht nachgebaut.
 - **Reichere Lokalsuche (2-opt-Stern, CROSS), ILS, VNS, ALNS:** Trajektorien-Linie.
 - **Mehr als eine Eintreffensreihenfolge je feste Instanz** und mehr als 8 Instanzen bei 100 Kunden.
 

@@ -92,7 +92,7 @@ with st.expander("💬 In einfachen Worten"):
         """
 Ein Teil der Kunden ist bekannt und mit Savings zu einem Plan gebaut, die übrigen **treffen nacheinander ein**, noch bevor ein Fahrzeug abfährt. Die Demo vergleicht, wie man mit jedem neuen Auftrag umgeht: einfach an die billigste Stelle einfügen, danach noch die Lokalsuche laufen lassen, **Neu-Split** (den Kunden in die Kundenliste einfügen und die Liste neu in Fahrten schneiden) oder alles von Grund auf neu planen.
 
-Gemessen wird, wie lang der Plan am Ende ist und wie viele Stopps sich unterwegs ändern: ein Stopp zählt als geändert, wenn sich der Stopp davor ändert. Der Neu-Split halbiert in den Messungen die Lücke des einfachen Einfügens und ändert dabei pro neuem Auftrag meist weniger als einen Stopp, weil er nur verschiebt, wo eine Fahrt endet und die nächste beginnt.
+Gemessen wird, wie lang der Plan am Ende ist und wie viele Stopps sich unterwegs ändern: ein Stopp zählt als geändert, wenn sich der Stopp davor ändert. Der Neu-Split halbiert in den Messungen die Lücke des einfachen Einfügens ungefähr (bei 12 Kunden bleibt weit weniger davon) und ändert dabei im Mittel weniger als einen Stopp je neuem Auftrag, weil er nur verschiebt, wo eine Fahrt endet und die nächste beginnt.
 
 Das **Sammelfenster** sammelt k Aufträge und plant dann: dasselbe Endergebnis, weniger Zwischenänderungen, aber der Kunde erfährt später, ob er im Plan ist. Diese Wartezeit bepreist die Demo nicht.
 
@@ -278,7 +278,7 @@ st.markdown(
 | **Keine Flottengrenze** | Der Neu-Split erhöht die Routenzahl (seine kürzere Strecke geht mit mehr Routen einher, gemessen ist nur das gemeinsame Auftreten); eine Vorrechnung mit knapper Flotte (Auslastung 98 %) zeigte keinen Unterschied in den Annahmen | Stück 3 |
 | **Eine einfache Lokalsuche** | Wie sich der Gewinn je Änderung mit reicheren Nachbarschaften ändert, ist nicht gemessen | Trajektorien-Linie |
 | **Ein Lauf je Politik, wenige Instanzen** | Bei 100 Kunden nur 8 Instanzen; die Eintreffensreihenfolge ist ein Zufall je Instanz | mehr Läufe |
-| **Eigene Instanzen** | Uchoa-artige Karten bis 100 Kunden, nicht die EURO-NeurIPS-Instanzen | EURO Meets NeurIPS (Literatur) |
+| **Eigene Instanzen** | Eigene Karten bis 100 Kunden, nicht die EURO-NeurIPS-Instanzen | EURO Meets NeurIPS (Literatur) |
 """
 )
 
@@ -316,8 +316,10 @@ der neue Plan ist die Zerlegung dieses Splits. Die Reihenfolge von $\sigma$ ohne
 
 **Planänderung.** Sei $\pi_x$ der Vorgänger von Stopp $x$ in einem Plan ($0$ für das Depot). Die Planänderung zwischen altem und neuem Plan ist $\#\{x \text{ steht im Plan} :\pi^{\text{neu}}_x \ne \pi^{\text{alt}}_x\}$, ohne den neuen Kunden und ohne die Stopps, deren neuer Vorgänger der neue Kunde ist.
 
-**Literatur.** Riesentour und Split: Beasley (1983), Prins (2004); dynamische Tourenplanung: Pillac, Gendreau, Guéret und Medaglia (2013); Szenarioplanung: Bent und Van Hentenryck (2004); EURO Meets NeurIPS (ORTEC 2022).
-Nur als Titel oder Abstract gesehen; die Demo übernimmt keine Zahl daraus.
+**Literatur.** Riesentour und Split: J. E. Beasley, „Route first–cluster second methods for vehicle routing“, Omega 11(4), 403–408 (1983): die Zerlegung einer Riesentour als kürzester Weg; Prins (2004) hat sie nach Vidal (2016, arXiv 1508.02759) als Dekodierung in einem genetischen Algorithmus benutzt.
+Dynamische Tourenplanung: Pillac, Gendreau, Guéret und Medaglia, „A Review of Dynamic Vehicle Routing Problems“, CIRRELT-2011-62 (2011); Szenarioplanung: Bent und Van Hentenryck (2004), nach Pillac u. a.
+EURO Meets NeurIPS: Kool u. a., „The EURO Meets NeurIPS 2022 Vehicle Routing Competition“, PMLR 220, 35–49 (2023): Tourenplanung mit Zeitfenstern, statisch und mit Aufträgen, die im Lauf des Tages eintreffen (Daten von ORTEC).
+Die Demo übernimmt keine Zahl daraus.
         """
     )
 
